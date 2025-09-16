@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple 4 Boxes</title>
+    <style>
+        .container {
+            display: grid;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            /* space between boxes */
+        }
+
+        .box {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            background-color: lightblue;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border: 2px solid #333;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="box" onclick="clickfunction()">Box 1</div>
+        <div class="box" onmouseover="mouseoverfunction()">Box 2</div>
+        <div class="box" onmousemove="mousemovefuntion()">Box 3</div>
+        Enter your name: <input type="text" onkeypress="keypressfunction()">
+        ------------------------------------------------------------------------------
+        <br/>
+        Enter your name: <input type="text" id="fname" onfocus="onfocusfunction()">
+        -------------------------------------------------------------------------------
+        <iframe id="myFrame" src="download (2).jpg"></iframe>
+        <p id="demo"></p>
+        -------------------------------------------------------------------------------
+        <p>Assign an "onchange" event to an input element.</p>
+        Enter your name: <input type="text" id="fnames" onchange="changefunction()">
+        <p>When you leave the input field, a function is triggered which transforms the input text to upper case.</p>
+    </div>
+
+    <script>
+        function clickfunction() {
+            console.log('i was clicked');
+        }
+        function mouseoverfunction() {
+            console.log('mouse over');
+        }
+        function mousemovefuntion() {
+            console.log('mouse move');
+        }
+        function keypressfunction() {
+            console.log('key pressed');
+        }
+        function onfocusfunction() {
+            document.getElementById("fname").style.backgroundColor = "red";
+        }
+        document.getElementById("myFrame").onload = function () { myFunction() };
+
+        function myFunction() {
+            document.getElementById("demo").innerHTML = "Iframe is loaded.";
+        }
+        function changefunction() {
+            var x = document.getElementById("fnames");
+            x.value = x.value.toUpperCase();
+        }
+    </script>
+</body>
+
+</html>
